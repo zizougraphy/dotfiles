@@ -1,0 +1,7 @@
+[user]
+	name = Zizou
+	email = zizoubouali92@gmail.com
+[safe]
+	directory = /home/zizou/wifite2
+[credential]
+	helper = store

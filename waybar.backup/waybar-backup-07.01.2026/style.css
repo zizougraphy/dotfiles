@@ -1,0 +1,313 @@
+@import 'colors/colors.css';
+@import 'colors/catppuccin-frappe.css';
+@import 'colors/catppuccin-mocha.css';
+
+/* ==============================================================================
+   colors.css
+   ============================================================================== */
+/*
+* {
+	font-family: "JetBrainsMono Nerd Font";
+	font-size: 18px;
+	border-radius: 16px;
+}
+
+window#waybar {
+	color: @primary;
+	background-color: transparent;
+}
+
+
+#clock {
+	background-color: @inverse_primary;
+	color: @scrim;
+}
+
+
+#workspaces {
+	background-color: @background;
+}
+
+#workspaces button,
+.module {
+	padding: 0 9px;
+}
+
+.module.horizontal {
+	padding: 7px;
+}
+
+#workspaces button {
+	color: @primary;
+	transition-property: padding;
+	transition-duration: 0.15s;
+}
+
+#workspaces button.active {
+	background-color: @primary;
+	color: @background;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+#workspaces button.hover {
+	background-color: @surface_container;
+	color: @background;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+
+#bluetooth {
+	background-color: @background;
+	padding: 0 12px;
+}
+
+#pulseaudio {
+	background-color: @background;
+	padding: 0 0px;
+}
+
+#battery {
+	background-color: @background;
+}
+
+#custom-power {
+	background-color: @background;
+}
+
+#tray {
+	background-color: @background;
+	padding: 9px 9px;
+} */
+
+
+
+
+/* ==============================================================================
+   catppuccin-frappe.css
+   ============================================================================== */
+
+/* * {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 18px;
+    border-radius: 16px;
+    min-height: 0;
+}
+
+window#waybar {
+    color: @main-fg;
+    background-color: transparent;
+}
+
+
+#clock {
+    background-color: @time;
+    color: @module-fg;
+}
+
+#workspaces {
+    background-color: @workspaces;
+    padding: 0;
+}
+
+#workspaces button,
+.module {
+    padding: 0 9px;
+}
+
+.module.horizontal {
+    padding: 7px;
+}
+
+#workspaces button {
+    color: @module-fg;
+    transition-property: background-color, color, padding;
+    transition-duration: 0.15s;
+}
+
+#workspaces button.active {
+    background-color: @active-bg;
+    color: @active-fg;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#workspaces button.hover {
+    background-color: @hover-bg;
+    color: @hover-fg;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+
+#bluetooth {
+
+    background-color: @pulseaudio; 
+    padding: 0 12px;
+    color: @module-fg;
+}
+
+#pulseaudio {
+    background-color: @pulseaudio;
+    color: @module-fg;
+    padding: 0 9px;
+}
+
+#battery {
+    background-color: @battery;
+    color: @module-fg;
+}
+
+#battery.charging {
+    color: @charging;
+}
+
+#battery.warning {
+    color: @warning;
+}
+
+#battery.critical {
+    color: @critical;
+}
+
+#custom-power {
+    background-color: @power;
+    color: @crust;
+    padding: 0 15px;
+}
+
+#tray {
+    background-color: @tray;
+    color: @module-fg;
+    padding: 9px 9px;
+} */
+
+
+/* ==============================================================================
+	cattpuccing.mocha.css
+============================================================================== */
+* {
+    font-family: "Cascadia Code NF";
+    font-size: 17px;
+    border-radius: 19px;
+    min-height: 0;
+}
+
+window#waybar {
+    color: @main-fg;
+    background-color: transparent;
+}
+
+/* ==============================================================================
+   3. MODULE STYLES
+   ============================================================================== */
+
+#clock {
+    background-color: @base;
+    /* Using @mauve or @blue gives it that classic Catppuccin look */
+    color: @mauve; 
+    padding: 0 15px;
+    margin-right: 5px; /* Creates a small gap between modules */
+    border: 1px solid @surface0; /* Subtle border to define the shape */
+}
+
+/* This styles the calendar pop-up (tooltip) */
+tooltip {
+    background-color: @base;
+    border: 2px solid @pink;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @text;
+    font-family: "JetBrainsMono Nerd Font";
+    padding: 10px;
+}
+
+#workspaces {
+    background-color: @mantle;
+    padding: 2;
+}
+
+#workspaces button,
+.module {
+    padding: 0 9px;
+}
+
+.module.horizontal {
+    padding: 7px;
+}
+
+#workspaces button {
+    color: @white;
+    transition-property: background-color, color, padding;
+    transition-duration: 0.15s;
+}
+
+#workspaces button.active {
+    background-color: @pink;
+    color: @mantle;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#workspaces button.hover {
+    background-color: @mauve;
+    color: @base;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+#bluetooth {
+    background-color: @base;
+    padding: 0 12px;
+    color: @white;
+}
+
+#pulseaudio {
+    background-color: @base;
+    color: @yellow;
+    padding: 0 9px;
+}
+
+#battery {
+    background-color: @base;
+    color: @green;
+}
+
+#battery.charging {
+    color: @charging;
+}
+
+#battery.warning {
+    color: @warning;
+}
+
+#battery.critical {
+    color: @critical;
+}
+
+#custom-power {
+    background-color: @base;
+    color: @sky; 
+    padding: 0 15px;
+}
+
+#tray {
+    background-color: @pink;
+    color: @white;
+    padding: 9px 9px;
+}
+
+#custom-notification {
+    background-color: @base;
+    color: @pink;
+    padding: 0 15px; 
+}
+
+#custom-notification:hover {
+    background-color: @mantle;
+}

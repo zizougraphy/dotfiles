@@ -1,0 +1,127 @@
+{
+	"reload_style_on_change": true,
+	"layer": "top",
+	"position": "top",
+	"spacing": 15,
+	"margin-top": 5,
+	"margin-left": 25,
+	"margin-right": 25,
+	"margin-bottom": 0,
+	"border-radius": 8,
+	"modules-left": [
+		"custom/power",
+		"hyprland/workspaces",
+		"custom/notification"
+	],
+	"modules-center": [
+		"clock"
+	],
+	"modules-right": [
+		"pulseaudio",
+		"battery",
+		"bluetooth",
+		"tray"
+	],
+	"hyprland/workspaces": {
+		"disable-scroll": false,
+		"warp-on-scroll": true,
+		"format": "{name}",
+		"cursor": true
+	},
+	"bluetooth": {
+		"format": "󰂲 No Ears",
+		"format-connected": "󰂯 {device_alias}",
+		"format-disabled": "󰂲 Off",
+		"tooltip": true,
+		"on-click": "blueman-manager"
+	},
+	"battery": {
+		"interval": 60,
+		"states": {
+			"full": 95,
+			"good": 85,
+			"warning": 25,
+			"critical": 10
+		},
+		"format": " {capacity}% {icon}  ",
+		"format-icons": [
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"max-length": 10
+	},
+	"pulseaudio": {
+		"format": " {icon} %{volume} ",
+		"format-bluetooth": " {icon} %{volume}  ",
+		"format-muted": "",
+		"format-icons": {
+			"headphones": " ",
+			"default": [
+				"",
+				" "
+			]
+		},
+		"scroll-step": 1,
+		"on-click": "pavucontrol",
+		"max-length": 15,
+		"icon-size": 5
+	},
+	"clock": {
+		"format": "{:%H:%M}  ",
+		"format-alt": "{:%A, %B %d, %Y (%R)} 󰃰 ",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "year",
+			"mode-mon-col": 3,
+			"weeks-pos": "right",
+			"on-scroll": 1,
+			"format": {
+				"months": "<span color='#ffead3'><b>{}</b></span>",
+				"days": "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+				"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+				"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		},
+		"actions": {
+			"on-click-right": "mode",
+			"on-scroll-up": "tz_up",
+			"on-scroll-down": "tz_down",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		}
+	},
+	"custom/power": {
+		"format": "   zizou ",
+		"on-click": "pkill wlogout || wlogout",
+		"tooltip": false
+	},
+	"tray": {
+		"icon-size": 18,
+		"spacing": 15
+	},
+	"custom/notification": {
+		"tooltip": true,
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "󱅫",
+			"none": "󰂜",
+			"dnd-notification": "󰂠",
+			"dnd-none": "󰪓",
+			"inhibited-notification": "󰂛",
+			"inhibited-none": "󰪑",
+			"dnd-inhibited-notification": "󰂛",
+			"dnd-inhibited-none": "󰪑"
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "swaync-client -d -sw",
+		"escape": true,
+		"icon-size": 18
+	}
+}

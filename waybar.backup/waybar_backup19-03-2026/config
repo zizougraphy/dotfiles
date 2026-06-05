@@ -1,0 +1,187 @@
+{
+	"reload_style_on_change": true,
+	"layer": "top",
+	"position": "top",
+	"spacing": 15,
+	"margin-top": 5,
+	"margin-left": 25,
+	"margin-right": 25,
+	"margin-bottom": 0,
+	"border-radius": 5,
+	"modules-left": [
+		"custom/power",
+		"tray",
+		"group/motherboard",
+		"custom/notification"
+	],
+	"modules-center": [
+		"hyprland/workspaces"
+	],
+	"modules-right": [
+		"custom/keyboard",
+		"pulseaudio",
+		"battery",
+		"bluetooth",
+		"clock"
+	],
+	"hyprland/workspaces": {
+		"active-only": false,
+		"all-outputs": true,
+		"format": "{icon}",
+		"on-click": "activate",
+		"on-scroll-up": "hyprctl dispatch workspace e+1",
+		"on-scroll-down": "hyprctl dispatch workspace e-1",
+		"show-special": false,
+		"persistent-workspaces": {
+			"1": [],
+			"2": [],
+			"3": [],
+			"4": [],
+			"5": []
+		},
+		"format": "{icon}",
+		"format-icons": {
+			"active": "<span size='130%'>󰮯</span>",
+			"default": "<span size='130%'>󰊠</span>",
+			"persistent": "<span size='130%'>󰊠</span>"
+		}
+	},
+	"bluetooth": {
+		"format": "<span size='130%'>󰂲</span>",
+		"format-connected": "󰂯 {device_alias}",
+		"format-disabled": "󰂲 Off",
+		"tooltip": true,
+		"on-click": "blueman-manager"
+	},
+	"battery": {
+		"interval": 60,
+		"states": {
+			"full": 95,
+			"good": 85,
+			"warning": 25,
+			"critical": 10
+		},
+		"format": "{capacity}% <span size='130%'>{icon}</span>",
+		"format-icons": [
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"max-length": 10
+	},
+	"pulseaudio": {
+		"format": "<span size='130%'>{icon}</span> %{volume}",
+		"format-bluetooth": "{icon} %{volume} ",
+		"format-muted": "",
+		"format-icons": {
+			"headphones": " ",
+			"default": [
+				"",
+				" "
+			]
+		},
+		"scroll-step": 1,
+		"on-click": "pavucontrol",
+		"max-length": 15,
+		"icon-size": 5
+	},
+	"clock": {
+		"format": "{:%H:%M} <span size='130%'></span>",
+		"format-alt": "{:%A, %B %d, %Y (%R)} <span size='130%'>󰃰</span>",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "year",
+			"mode-mon-col": 3,
+			"weeks-pos": "right",
+			"on-scroll": 1,
+			"format": {
+				"months": "<span color='#ffead3'><b>{}</b></span>",
+				"days": "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+				"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+				"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		},
+		"actions": {
+			"on-click-right": "mode",
+			"on-scroll-up": "tz_up",
+			"on-scroll-down": "tz_down",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		}
+	},
+	"custom/power": {
+		"format": "<span size='130%'></span>  zizou",
+		"on-click": "pkill wlogout || wlogout",
+		"tooltip": false
+	},
+	"tray": {
+		"icon-size": 18,
+		"spacing": 15
+	},
+	"custom/notification": {
+		"tooltip": true,
+		"format": "<span size='130%'>{icon}</span>",
+		"format-icons": {
+			"notification": "<span size='130%'>󱅫</span>",
+			"none": "<span size='130%'>󰂜</span>",
+			"dnd-notification": "<span size='130%'>󰂠</span>",
+			"dnd-none": "<span size='130%'>󰪓</span>",
+			"inhibited-notification": "<span size='130%'>󰂛</span>",
+			"inhibited-none": "<span size='130%'>󰪑</span>",
+			"dnd-inhibited-notification": "<span size='130%'>󰂛</span>",
+			"dnd-inhibited-none": "<span size='130%'>󰪑</span>"
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "swaync-client -d -sw",
+		"escape": true,
+		"icon-size": 18
+	},
+	"cpu": {
+		"interval": 1,
+		"format": "<span size='130%'></span> {usage}%",
+		"on-click": "gnome-system-monitor"
+	},
+	"memory": {
+		"interval": 10,
+		"format": "\uedab  {percentage}%",
+		"format-alt": "\uedab  {used:0.1f}G",
+		"tooltip": true,
+		"tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
+		"on-click": "kitty --title btop sh -c 'btop'"
+	},
+	"temperature": {
+		"interval": 10,
+		"tooltip": true,
+		"critical-threshold": 82,
+		"format-critical": "<span size='130%'></span> {temperatureC}°C",
+		"format": "<span size='130%'></span> {temperatureC}°C"
+	},
+	"disk": {
+		"interval": 30,
+		"path": "/",
+		"format": "<span size='130%'></span> {percentage_used}%",
+		"tooltip-format": "{used} used out of {total} on {path} ({percentage_used}%)"
+	},
+	"group/motherboard": {
+		"orientation": "horizontal",
+		"modules": [
+			"cpu",
+			"memory",
+			"temperature",
+			"disk"
+		]
+	},
+	"custom/keyboard": {
+		"exec": "hyprctl devices -j | jq -r '.keyboards[0].active_keymap | if test(\"Arabic\") then \"{\\\"text\\\": \\\"AR\\\", \\\"class\\\": \\\"ar\\\"}\" else \"{\\\"text\\\": \\\"EN\\\", \\\"class\\\": \\\"en\\\"}\" end'",
+		"return-type": "json",
+		"interval": 1,
+		"on-click": "hyprctl switchxkblayout all next",
+		"tooltip": false
+	}
+}

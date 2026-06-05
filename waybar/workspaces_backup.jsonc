@@ -1,0 +1,23 @@
+	"hyprland/workspaces": {
+		"disable-scroll": false,
+		"warp-on-scroll": true,
+		"format": "{name}",
+		"cursor": true
+	},
+	// Pulseaudio : 
+	"pulseaudio": {
+		"format": " {icon} %{volume} ",
+		"format-bluetooth": " {icon} %{volume}  ",
+		"format-muted": "",
+		"format-icons": {
+			"headphones": " ",
+			"default": [
+				"",
+				" "
+			]
+		},
+		"scroll-step": 1,
+		"on-click": "pavucontrol",
+		"max-length": 15,
+		"icon-size": 5
+	},
